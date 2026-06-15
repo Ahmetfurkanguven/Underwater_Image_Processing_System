@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uwenhance"
+version = "1.0.0"
+description = "CPU-only underwater image enhancement (thesis 'Ours'/C111 pipeline: Gray-World → CLAHE → Bilateral → DCP) with UIQM/UCIQE/PSNR/SSIM metrics."
+readme = "uwenhance/README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [
+    { name = "Ahmet Furkan Güven" },
+    { name = "Batuhan Hafçı" },
+    { name = "Zeynep Doğan" },
+]
+keywords = [
+    "underwater", "image-enhancement", "image-processing", "dehazing",
+    "dark-channel-prior", "clahe", "uiqm", "uciqe", "rov", "auv", "computer-vision",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+dependencies = [
+    "numpy>=1.20",
+    "opencv-python>=4.5",
+    "scikit-image>=0.19",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://github.com/Ahmetfurkanguven/Underwater_Image_Processing_System"
+Repository = "https://github.com/Ahmetfurkanguven/Underwater_Image_Processing_System"
+
+[project.scripts]
+uwenhance = "uwenhance.cli:main"
+
+[tool.setuptools]
+packages = ["uwenhance"]
+
+[tool.setuptools.package-data]
+uwenhance = ["README.md"]

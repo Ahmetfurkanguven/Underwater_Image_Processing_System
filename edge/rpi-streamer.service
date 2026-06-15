@@ -1,0 +1,18 @@
+[Unit]
+Description=RPi blank/stereo stream source (EEEPRJ28)
+After=network-online.target
+Wants=network-online.target
+
+# NOT: Dağıtmadan önce kullanıcı adı, ev dizini ve Jetson IP'sini kendi
+# kurulumunuza göre düzenleyin (bkz. edge/README.md). PI_KULLANICI / JETSON_IP placeholder.
+[Service]
+Type=simple
+User=PI_KULLANICI
+WorkingDirectory=/home/PI_KULLANICI
+# Kamerayı OTOMATİK algılar (CSI→USB→boş); Jetson hazır değilse yeniden bağlanır
+ExecStart=/usr/bin/python3 /home/PI_KULLANICI/rpi_streamer.py --jetson JETSON_IP --port 9100
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

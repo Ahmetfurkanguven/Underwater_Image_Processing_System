@@ -1,0 +1,63 @@
+# ── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# ── Sanal ortamlar ──────────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ── Node / frontend (ui) ──────────────────────────────────────────────────────
+node_modules/
+ui/dist/
+ui/.vite/
+
+# ── Veri setleri (UIEB/EUVP — herkese açık, çok büyük; repoya konmaz) ─────────
+data/
+external/
+
+# ── Model ağırlıkları (büyük binary) ─────────────────────────────────────────
+weights/
+*.pth
+*.pt
+*.onnx
+*.h5
+*.caffemodel
+
+# ── Üretilen çıktılar / büyük medya ───────────────────────────────────────────
+results/
+video_export/
+colab_upload/
+_archive/
+*.mp4
+*.avi
+*.mov
+
+# ── Ofis/tez dosyaları (kişisel) ──────────────────────────────────────────────
+*.docx
+*.pptx
+*.xlsx
+
+# ── Üçüncü taraf telifli makaleler (redistribüte edilmez) ─────────────────────
+docs/Makaleler/
+*.pdf
+
+# ── Kişisel cihaz yapılandırması (lab IP/kullanıcı) — example dosyası takipte ──
+api/device_config.json
+
+# ── IDE / OS / araçlar ────────────────────────────────────────────────────────
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

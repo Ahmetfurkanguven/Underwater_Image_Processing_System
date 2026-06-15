@@ -1,0 +1,21 @@
+[Unit]
+Description=Jetson C111 processor + observer (EEEPRJ28)
+After=network-online.target nvargus-daemon.service
+Wants=network-online.target
+
+# NOT: Dağıtmadan önce kullanıcı adı ve ev dizinini kendi kurulumunuza göre
+# düzenleyin (bkz. edge/README.md). JETSON_KULLANICI placeholder'dır.
+[Service]
+Type=simple
+User=JETSON_KULLANICI
+WorkingDirectory=/home/JETSON_KULLANICI
+# nvargus/kamera + ağ hazır olsun diye boot'ta kısa bekleme
+ExecStartPre=/bin/sleep 20
+# --csi: kendi kameraları (varsa) · --process-rpi: Pi akışını C111'le işle
+# Yani kamera Jetson'a da Pi'ye de takılsa otomatik işlenir
+ExecStart=/usr/bin/python3 /home/JETSON_KULLANICI/jetson_processor.py --csi --process-rpi --sample /home/JETSON_KULLANICI/underwater.mp4 --rpi-port 9100 --http-port 8080
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,25 @@
+{
+  "jetson": {
+    "host": "192.168.1.101",
+    "port": 22,
+    "username": "JETSON_KULLANICI_ADI",
+    "password": "",
+    "label": "Nvidia Jetson Nano",
+    "description": "Ana işlemci: pipeline işleme + Pi akış alıcısı",
+    "cameras": 2,
+    "role": "processor",
+    "observer_http": 8080,
+    "rpi_recv_port": 9100,
+    "eth_ip": "192.168.1.101"
+  },
+  "raspberrypi": {
+    "host": "192.168.1.102",
+    "port": 22,
+    "username": "PI_KULLANICI_ADI",
+    "password": "",
+    "label": "Raspberry Pi 4B",
+    "description": "Veri kaynağı — CAT6 ile Jetson'a bağlı",
+    "cameras": 0,
+    "role": "stream_source"
+  }
+}
